@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sailor Farmers - Sua guilda de gaming. Farm, evolução de contas e muito mais. Junte-se à nossa comunidade!">
+    <meta name="theme-color" content="#ff0000">
+    <title>Sailor Farmers - Guilda de Gaming</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #111;
+            color: white;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(90deg, #ff0000, #000);
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(255, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #ffff99;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* ===== CARDS ===== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #1c1c1c;
+            border: 3px solid #ff0000;
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(255, 0, 0, 0.4);
+            border-color: #ff3333;
+        }
+
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #ff3333;
+        }
+
+        .card p {
+            color: #cccccc;
+            margin-bottom: 25px;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block;
+            background: #ff0000;
+            color: white;
+            padding: 14px 32px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: 2px solid #ff0000;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background: #cc0000;
+            border-color: #ff3333;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.5);
+            transform: scale(1.05);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        /* ===== PRODUTOS SECTION ===== */
+        .products {
+            background: #1c1c1c;
+            border: 3px solid #ff0000;
+            border-radius: 15px;
+            padding: 40px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.2);
+        }
+
+        .products h2 {
+            font-size: 2rem;
+            color: #ff3333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .product-item {
+            background: #111;
+            border: 2px solid #ff0000;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .product-item:hover {
+            background: #222;
+            border-color: #ff3333;
+            transform: scale(1.05);
+        }
+
+        .product-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .product-item h3 {
+            color: #ff0000;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .product-item p {
+            color: #999999;
+            font-size: 0.9rem;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            background: linear-gradient(90deg, #ff0000, #000);
+            padding: 50px 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.3);
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #ffff99;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #000;
+            padding: 30px 20px;
+            text-align: center;
+            border-top: 3px solid #ff0000;
+            margin-top: auto;
+            color: #666;
+        }
+
+        footer p {
+            margin: 8px 0;
+        }
+
+        .social-links {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: #ff0000;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #ff3333;
+            transform: scale(1.1);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .tagline {
+                font-size: 1rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 15px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .products {
+                padding: 25px 20px;
+            }
+        }
+
+        /* ===== ANIMAÇÕES ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <h1>🚜 SAILOR FARMERS 🚜</h1>
+        <p class="tagline">Quem joga bem é sempre escalado!</p>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+        <!-- CARDS PRINCIPAIS -->
+        <section class="cards-grid">
+            <!-- GAME PASS -->
+            <article class="card">
+                <h2>💎 Game Pass VIP</h2>
+                <p>Compre seu passe VIP e apoie nossa guilda! Ganhe benefícios exclusivos e suporte prioritário.</p>
+                <a class="btn" href="#gamepass">Comprar Agora</a>
+            </article>
+
+            <!-- SOBRE A GUILDA -->
+            <article class="card">
+                <h2>🔥 Sobre a Guilda</h2>
+                <p>A Sailor Farmers te ajuda com farm, ascensões e evolução de contas. Comunidade unida de gamers!</p>
+                <a class="btn" href="#about">Saiba Mais</a>
+            </article>
+
+            <!-- DISCORD -->
+            <article class="card">
+                <h2>💜 Discord</h2>
+                <p>Entre para nossa comunidade no Discord e converse com outros membros. Eventos e dicas!</p>
+                <a class="btn" href="https://discord.gg/" target="_blank">Entrar no Discord</a>
+            </article>
+        </section>
+
+        <!-- PRODUTOS SECTION -->
+        <section class="products" id="about">
+            <h2>🛍️ Nossos Serviços</h2>
+            <div class="products-grid">
+                <div class="product-item">
+                    <div class="product-icon">📈</div>
+                    <h3>Farm Eficiente</h3>
+                    <p>Técnicas e estratégias para farm rentável.</p>
+                </div>
+                <div class="product-item">
+                    <div class="product-icon">⭐</div>
+                    <h3>Evolução de Conta</h3>
+                    <p>Ajuda no desenvolvimento rápido.</p>
+                </div>
+                <div class="product-item">
+                    <div class="product-icon">🔝</div>
+                    <h3>Ascensões</h3>
+                    <p>Suporte com membros experientes.</p>
+                </div>
+                <div class="product-item">
+                    <div class="product-icon">👑</div>
+                    <h3>Mentoria</h3>
+                    <p>Aprenda com os melhores da guilda.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA SECTION -->
+        <section class="cta-section">
+            <h2>Pronto Para Começar?</h2>
+            <p>Junte-se à Sailor Farmers e faça parte de uma comunidade de gamers dedicados!</p>
+            <div class="cta-buttons">
+                <a class="btn" href="https://discord.gg/" target="_blank">Entrar no Discord</a>
+                <a class="btn" href="#gamepass">Comprar VIP</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Sailor Farmers. Todos os direitos reservados.</p>
+        <p>Feito com ❤️ para a comunidade de gaming.</p>
+        <div class="social-links">
+            <a href="https://discord.gg/" target="_blank">Discord</a>
+            <a href="#" target="_blank">YouTube</a>
+            <a href="#" target="_blank">Twitch</a>
+        </div>
+    </footer>
+</body>
+</html>
